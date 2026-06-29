@@ -1,0 +1,967 @@
+DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Poppy Playtime Factory</title>
+
+<style>
+/* ===== COOKIES ===== */
+
+.cookie-banner {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    right: 20px;
+
+    background: #111827;
+
+    border: 3px solid #00bfff;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-shadow: 0px 0px 20px #00bfff;
+
+    z-index: 9999;
+
+    text-align: center;
+}
+
+.cookie-banner p {
+
+    margin-bottom: 15px;
+
+    color: white;
+}
+/* ================================================= */
+/* ===== EFECTOS VISUALES PARA POPPY PLAYTIME ===== */
+/* ================================================= */
+
+/* ===== ANIMACIONES ===== */
+
+@keyframes brilloTitulo {
+
+    0% {
+        box-shadow: 0px 0px 10px #00bfff;
+    }
+
+    50% {
+        box-shadow: 0px 0px 25px #00bfff;
+    }
+
+    100% {
+        box-shadow: 0px 0px 10px #00bfff;
+    }
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+@keyframes fondoAnimado {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes flotante {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* ===== BODY ===== */
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        -45deg,
+        #000000,
+        #0f172a,
+        #111827,
+        #000000
+    );
+
+    background-size: 400% 400%;
+
+    animation:
+    fondoAnimado 10s ease infinite,
+    aparecer 1s ease-in-out;
+
+    color: white;
+
+    padding: 30px;
+
+    margin: 20px;
+
+    border: 4px solid #00bfff;
+
+    border-radius: 20px;
+
+    box-shadow: 0px 0px 25px #00bfff;
+}
+
+/* ===== TITULOS ===== */
+
+h1 {
+
+    background: linear-gradient(to right, #0047ab, #00bfff);
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    color: white;
+
+    animation: brilloTitulo 2s infinite;
+}
+
+h2, h3, h4 {
+
+    color: #00bfff;
+}
+
+/* ===== PÁRRAFOS ===== */
+
+p {
+
+    animation: flotante 3s ease-in-out infinite;
+}
+
+/* ===== CONTENEDORES ===== */
+
+.registro-container {
+
+    background: rgba(20, 20, 20, 0.95);
+
+    border: 3px solid #0047ab;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 40px;
+
+    box-shadow: 0px 0px 20px rgba(0, 191, 255, 0.6);
+
+    transition: 0.4s;
+}
+
+.registro-container:hover {
+
+    transform: scale(1.02);
+
+    box-shadow: 0px 0px 30px #00bfff;
+}
+
+/* ===== INPUTS ===== */
+
+input[type="text"] {
+
+    width: 250px;
+
+    padding: 12px;
+
+    margin: 10px;
+
+    border-radius: 10px;
+
+    border: 2px solid #00bfff;
+
+    background-color: #1a1a1a;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+
+    outline: none;
+
+    transform: scale(1.03);
+
+    box-shadow: 0px 0px 20px #00bfff;
+}
+
+/* ===== BOTONES ===== */
+
+button {
+
+    padding: 12px 20px;
+
+    background: linear-gradient(to right, #0047ab, #00bfff);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+button:hover {
+
+    transform: scale(1.1);
+
+    box-shadow:
+    0px 0px 20px #00bfff,
+    0px 0px 40px #00bfff;
+}
+
+/* ===== IMÁGENES ===== */
+
+img {
+
+    width: 500px;
+
+    max-width: 100%;
+
+    border-radius: 15px;
+
+    border: 3px solid #00bfff;
+
+    display: block;
+
+    margin: 20px auto;
+
+    box-shadow: 0px 0px 20px rgba(0,191,255,0.5);
+
+    transition: 0.5s;
+}
+
+img:hover {
+
+    transform: scale(1.05);
+
+    box-shadow: 0px 0px 30px #00bfff;
+}
+
+/* ===== TABLAS ===== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+    background-color: #111;
+}
+
+table th {
+
+    background-color: #0047ab;
+
+    color: white;
+
+    padding: 12px;
+}
+
+table td {
+
+    border: 1px solid #333;
+
+    padding: 10px;
+}
+
+table tr {
+
+    transition: 0.3s;
+}
+
+table tr:hover {
+
+    background-color: #1e293b;
+}
+
+/* ===== LISTAS ===== */
+
+ol, ul, dl {
+
+    background-color: #111;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    border: 2px solid #0047ab;
+}
+
+/* ===== LINKS ===== */
+
+a {
+
+    color: #00bfff;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+a:hover {
+
+    color: white;
+
+    text-shadow:
+    0px 0px 10px #00bfff,
+    0px 0px 20px #00bfff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== TITULO ===== -->
+
+<h1>Experimentos de Playtime Co.</h1>
+
+<!-- ===== LISTA ===== -->
+
+<ul>
+
+<li>Experimento 1006 – El Prototipo</li>
+<li>Experimento 1170 – Huggy Wuggy</li>
+<li>Experimento 1222 – Kissy Missy</li>
+<li>Experimento 1223 – Mommy Long Legs</li>
+<li>Experimento 1188 – PJ Pug-a-Pillar</li>
+<li>Experimento 814 – Bunzo Bunny</li>
+<li>Experimento 1199 – Catnap</li>
+<li>Experimento 1001 – Boxy Boo</li>
+
+</ul>
+
+<!-- ===== TABLA ===== -->
+
+<h1>Tabla Completa</h1>
+
+<table>
+
+<tr>
+<th>N°</th>
+<th>Experimento</th>
+<th>Nombre</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>1006</td>
+<td>El Prototipo</td>
+<td>Controla otros experimentos.</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>1170</td>
+<td>Huggy Wuggy</td>
+<td>Criatura azul agresiva.</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>1222</td>
+<td>Kissy Missy</td>
+<td>Versión femenina de Huggy.</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>1223</td>
+<td>Mommy Long Legs</td>
+<td>Controla juegos macabros.</td>
+</tr>
+
+</table>
+
+<!-- ===== REGISTRO EMPLEADOS ===== -->
+
+<div class="registro-container">
+
+<h2>Registro de Empleados</h2>
+
+<p>Ingresa tu nombre.</p>
+
+<input
+type="text"
+id="nombreEmpleado"
+placeholder="Tu nombre">
+
+<button onclick="guardarEmpleado()">
+Registrarse
+</button>
+
+<h3>Lista de Empleados</h3>
+
+<ol id="listaEmpleados"></ol>
+
+</div>
+
+<!-- ===== REGISTRO EXPERIMENTOS ===== -->
+
+<div class="registro-container">
+
+<h2>Registro de Experimentos</h2>
+
+<input
+type="text"
+id="numero"
+placeholder="Número">
+
+<input
+type="text"
+id="nombreExp"
+placeholder="Nombre">
+
+<input
+type="text"
+id="descripcion"
+placeholder="Descripción">
+
+<br><br>
+
+<button onclick="guardarExperimento()">
+Guardar Experimento
+</button>
+
+<h3>Experimentos Guardados</h3>
+
+<ul id="listaExperimentos"></ul>
+
+</div>
+
+<!-- ===== CAPÍTULOS ===== -->
+
+<h1>Capítulo 1</h1>
+
+<p>
+El jugador vuelve a la fábrica abandonada.
+</p>
+
+<img src="imagenes/images.jpg" alt="Huggy Wuggy">
+<h1>Capítulo 2</h1>
+
+<p>
+Mommy Long Legs controla los juegos.
+</p>
+
+<img src="imagenes/imagen (1).jpg" alt="Mommy Long Legs">
+
+<h1>Capítulo 3</h1>
+
+<p>
+Catnap invade Playcare.
+</p>
+
+<img src="imagenes/y7X4Tr.gif" alt="Catnap">
+
+<h1>Capítulo 4</h1>
+
+<p>
+Doey el posible aliado de player,se siente inseguro de su mismo y termina pensando que player lo traicionó así que intenta acabar con la vida de player ya que cree que poppy tuvo la culpa.
+</p>
+
+<img src="imagenes/images (2).jpg" alt="Doey">
+
+
+<!-- ===== REGLAS ===== -->
+
+<h1>Reglas de la Fábrica</h1>
+
+<ol>
+
+<li>No correr.</li>
+<li>No tocar juguetes.</li>
+<li>No entrar a zonas restringidas.</li>
+<li>Usar equipo de seguridad.</li>
+<li>Seguir instrucciones.</li>
+
+</ol>
+
+<!-- ===== ARREGLOS ===== -->
+
+<h1>Arreglos de Experimentos</h1>
+
+<ul id="listaArray"></ul>
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+/* ========================================= */
+/* ===== VARIABLES ===== */
+/* ========================================= */
+
+let nombreEmpresa = "Playtime Co.";
+
+let cantidadExperimentos = 12;
+
+let colorPrincipal = "#00bfff";
+
+/* ========================================= */
+/* ===== ARREGLOS ===== */
+/* ========================================= */
+
+let experimentos = [
+    "1006 - El Prototipo",
+    "1170 - Huggy Wuggy",
+    "1222 - Kissy Missy",
+    "1223 - Mommy Long Legs"
+];
+
+let experimentosPeligrosos = [
+    "El Prototipo",
+    "Catnap",
+    "Boxy Boo",
+    "Huggy Wuggy"
+];
+
+let juguetes = [
+    "Huggy Wuggy",
+    "Kissy Missy",
+    "Bron",
+    "Boogie Bot"
+];
+
+let capitulos = [
+    "Capítulo 1",
+    "Capítulo 2",
+    "Capítulo 3",
+    "Capítulo 4"
+];
+
+let areasFabrica = [
+    "Playcare",
+    "Game Station",
+    "Laboratorio",
+    "Producción"
+];
+
+let coloresPersonajes = [
+    "Azul",
+    "Rosa",
+    "Rojo",
+    "Morado"
+];
+
+let villanos = [
+    "Huggy Wuggy",
+    "Mommy Long Legs",
+    "Catnap"
+];
+
+let empleadosDesaparecidos = [
+    "Elliot Ludwig",
+    "Rich Avery"
+];
+
+let objetos = [
+    "GrabPack",
+    "Máscara",
+    "Cinta VHS"
+];
+
+let reglasSeguridad = [
+    "No correr",
+    "No tocar juguetes"
+];
+
+/* ========================================= */
+/* ===== EMPLEADOS ===== */
+/* ========================================= */
+
+function guardarEmpleado() {
+
+    let nombre =
+    document.getElementById("nombreEmpleado").value;
+
+    if(nombre === "") {
+
+        alert("Escribe un nombre");
+
+        return;
+    }
+
+    let empleados =
+    JSON.parse(localStorage.getItem("empleados")) || [];
+
+    empleados.push(nombre);
+
+    localStorage.setItem(
+        "empleados",
+        JSON.stringify(empleados)
+    );
+
+    mostrarEmpleados();
+
+    document.getElementById("nombreEmpleado").value = "";
+}
+
+function mostrarEmpleados() {
+
+    let empleados =
+    JSON.parse(localStorage.getItem("empleados")) || [];
+
+    let lista =
+    document.getElementById("listaEmpleados");
+
+    lista.innerHTML = "";
+
+    empleados.forEach(emp => {
+
+        let li =
+        document.createElement("li");
+
+        li.textContent = emp;
+
+        lista.appendChild(li);
+    });
+}
+
+/* ========================================= */
+/* ===== EXPERIMENTOS ===== */
+/* ========================================= */
+
+function guardarExperimento() {
+
+    let numero =
+    document.getElementById("numero").value;
+
+    let nombre =
+    document.getElementById("nombreExp").value;
+
+    let descripcion =
+    document.getElementById("descripcion").value;
+
+    if(
+        numero === "" ||
+        nombre === "" ||
+        descripcion === ""
+    ) {
+
+        alert("Completa todos los campos");
+
+        return;
+    }
+
+    let lista =
+    JSON.parse(
+        localStorage.getItem("experimentos")
+    ) || [];
+
+    lista.push({
+
+        numero: numero,
+        nombre: nombre,
+        descripcion: descripcion
+
+    });
+
+    localStorage.setItem(
+        "experimentos",
+        JSON.stringify(lista)
+    );
+
+    mostrarExperimentos();
+
+    document.getElementById("numero").value = "";
+    document.getElementById("nombreExp").value = "";
+    document.getElementById("descripcion").value = "";
+}
+
+function mostrarExperimentos() {
+
+    let lista =
+    JSON.parse(
+        localStorage.getItem("experimentos")
+    ) || [];
+
+    let contenedor =
+    document.getElementById("listaExperimentos");
+
+    contenedor.innerHTML = "";
+
+    lista.forEach(exp => {
+
+        let li =
+        document.createElement("li");
+
+        li.textContent =
+        exp.numero +
+        " - " +
+        exp.nombre +
+        ": " +
+        exp.descripcion;
+
+        contenedor.appendChild(li);
+    });
+}
+
+/* ========================================= */
+/* ===== MOSTRAR ARREGLOS ===== */
+/* ========================================= */
+
+let listaArray =
+document.getElementById("listaArray");
+
+function mostrarArreglo(nombre, arreglo) {
+
+    let titulo =
+    document.createElement("h4");
+
+    titulo.textContent = nombre;
+
+    listaArray.appendChild(titulo);
+
+    arreglo.forEach(item => {
+
+        let li =
+        document.createElement("li");
+
+        li.textContent = item;
+
+        listaArray.appendChild(li);
+    });
+}
+
+mostrarArreglo(
+    "Experimentos",
+    experimentos
+);
+
+mostrarArreglo(
+    "Experimentos Peligrosos",
+    experimentosPeligrosos
+);
+
+mostrarArreglo(
+    "Juguetes",
+    juguetes
+);
+
+mostrarArreglo(
+    "Capítulos",
+    capitulos
+);
+
+mostrarArreglo(
+    "Áreas",
+    areasFabrica
+);
+
+mostrarArreglo(
+    "Colores",
+    coloresPersonajes
+);
+
+mostrarArreglo(
+    "Villanos",
+    villanos
+);
+
+mostrarArreglo(
+    "Empleados",
+    empleadosDesaparecidos
+);
+
+mostrarArreglo(
+    "Objetos",
+    objetos
+);
+
+mostrarArreglo(
+    "Reglas",
+    reglasSeguridad
+);
+
+/* ===== MOSTRAR DATOS ===== */
+
+mostrarEmpleados();
+
+mostrarExperimentos();
+/* ========================================= */
+/* ===== SISTEMA DE COOKIES ===== */
+/* ========================================= */
+
+// ===== CREAR COOKIE =====
+
+function setCookie(nombre, valor, dias) {
+
+    let fecha = new Date();
+
+    fecha.setTime(
+        fecha.getTime() +
+        (dias * 24 * 60 * 60 * 1000)
+    );
+
+    let expiracion =
+    "expires=" + fecha.toUTCString();
+
+    document.cookie =
+    nombre + "=" + valor +
+    ";" + expiracion +
+    ";path=/";
+}
+
+// ===== OBTENER COOKIE =====
+
+function getCookie(nombre) {
+
+    let nombreEQ = nombre + "=";
+
+    let cookies =
+    document.cookie.split(";");
+
+    for(let i = 0; i < cookies.length; i++) {
+
+        let c = cookies[i];
+
+        while(c.charAt(0) == " ") {
+
+            c = c.substring(1);
+        }
+
+        if(c.indexOf(nombreEQ) == 0) {
+
+            return c.substring(
+                nombreEQ.length,
+                c.length
+            );
+        }
+    }
+
+    return null;
+}
+
+// ===== ACEPTAR COOKIES =====
+
+function aceptarCookies() {
+
+    setCookie(
+        "cookiesAceptadas",
+        "true",
+        30
+    );
+
+    setCookie(
+        "usuarioPlaytime",
+        "Invitado",
+        30
+    );
+
+    setCookie(
+        "tema",
+        "oscuro",
+        30
+    );
+
+    document.getElementById(
+        "cookieBanner"
+    ).style.display = "none";
+
+    alert(
+        "Cookies aceptadas correctamente"
+    );
+}
+
+// ===== RECHAZAR COOKIES =====
+
+function rechazarCookies() {
+
+    setCookie(
+        "cookiesAceptadas",
+        "false",
+        30
+    );
+
+    document.getElementById(
+        "cookieBanner"
+    ).style.display = "none";
+
+    alert(
+        "Has rechazado las cookies"
+    );
+}
+
+// ===== VERIFICAR COOKIES =====
+
+window.onload = function() {
+
+    let cookiesAceptadas =
+    getCookie("cookiesAceptadas");
+
+    if(cookiesAceptadas !== null) {
+
+        document.getElementById(
+            "cookieBanner"
+        ).style.display = "none";
+    }
+};
+</script>
+<!-- ===== AVISO DE COOKIES ===== -->
+
+<div id="cookieBanner" class="cookie-banner">
+
+    <p>
+        Esta fábrica utiliza cookies para mejorar la experiencia,
+        guardar datos de experimentos y mantener la seguridad
+        de Playtime Co.
+    </p>
+
+    <button onclick="aceptarCookies()">
+        Aceptar Cookies
+    </button>
+
+    <button onclick="rechazarCookies()">
+        Rechazar
+    </button>
+
+</div>
+</body>
+  </html>
